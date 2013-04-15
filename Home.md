@@ -1,6 +1,6 @@
 Relaxation is a free, open-source REST framework for ColdFusion that helps you build a REST API. And then it gets the heck out of your way.
 
-If you just want to know how to setup Relaxation and get started building your REST API, see the QuickStart guide.
+If you just want to know how to setup Relaxation and get started building your REST API, see the [QuickStart Guide](https://github.com/cfchris/Relaxation/wiki/QuickStart-Guide).
 
 If you're curious _why_ I wrote another REST framework for ColdFusion, please read on...
 
