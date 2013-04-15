@@ -2,10 +2,34 @@ First, download Relaxation. You can download the current state of the "master" b
 
 Inside of the archive is a folder called "Relaxation" containing a "Relaxation.cfc". Put that folder wherever you want (in "/com" is always nice).
 
+Choose what the root path of your API will be. You might like "/rest" or "/api". Create a folder in your web root named whatever you choose (e.g. "{wwwroot}/rest"). You will need a .cfm in that folder to route requests to. I would recommend "index.cfm". However, you can use whatever you like. It just has to be a real file in the folder that you want to prefix your REST paths with.
+
+Create a file somewhere to hold your Relaxation config file. I would recommend "RestConfig.json.cfm" in the folder that you created in the previous step. Put the following example code in it and save it.
+
+	{
+		"RequestPatterns": {
+			"/product": {
+				"GET": {
+					"Bean": "YOURBEANNAME"
+					,"Method": "TESTMETHOD"
+				}
+			}
+		}
+	}
+
+To get started, pick a bean that has a method that can be called without any arguments that returns something. Enter your bean and method name in the config file and save it.
+
 Place the following code somewhere in your application initialization code. I would recommend onApplicationStart. However, you may put it wherever you like as long as it's initialized before you need it.
 
-    /* The constructor arg can be a relative or absolute path to a JSON config file or a structure. */
-    /* setBeanFactory() accepts any component that has a "getBean(BeanName)" method. */
-    application.Relaxation = new com.Relaxation.Relaxation( "./RestConfig.json" ).setBeanFactory( application.BeanFactory );
+	/* The constructor arg can be a relative or absolute path to a JSON config file or a structure. */
+	/* setBeanFactory() accepts any component that has a "getBean(BeanName)" method. */
+	application.Relaxation = new com.Relaxation.Relaxation( "./RestConfig.json.cfm" ).setBeanFactory( application.BeanFactory );
 
-Place the following code somewhere. I would recommend in the onRequest method in the Application.cfc in the base bath or your REST api (e.g. {wwwroot}/rest).
+Place the following code somewhere. I would recommend in the onRequest method in the Application.cfc in the base bath of your REST api (e.g. {wwwroot}/rest).
+
+	/* In onRequest (or wherever) */
+	var result = application.Relaxation.handleRequest();
+	getpagecontext().getresponse().setcontenttype('application/json');
+	writeOutput( result.Output );
+
+With this all setup, you should be able to hit, "/{your rest folder}/index.cfm/test". So, if you put your rest files in your web root in a folder called "rest", then you should be able to hit "/rest/index.cfm/test".
