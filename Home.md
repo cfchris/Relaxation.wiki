@@ -11,6 +11,7 @@ Every other ColdFusion REST framework (that I am aware of) require some things t
 It is my suspicion that most people writing REST APIs are _already_ using some sort of "bean factory" (e.g. [ColdSpring](http://www.coldspringframework.org/), [DI/1](http://di1.riaforge.org/), [Wirebox](http://wirebox.riaforge.org/), etc.). 
 
 With that in mind, here are the goals I had when writing Relaxation.
+
 * DO - Write a clean lightweight framework that handles the basics.
     * Gather all the various types of request parameters into an argument collection.
     * Map the HTTP path+verb to a bean+method in a bean factory. Call bean.method() with the arguments.
@@ -19,3 +20,5 @@ With that in mind, here are the goals I had when writing Relaxation.
 * DON'T - Require an Application.cfc that extends a "special" CFC.
 * DON'T - Require you to write unnecessary wrapper CFCs riddled with meta-data.
 * DON'T - Stress you out in any way.
+
+I feel like I succeeded. Time will tell.
