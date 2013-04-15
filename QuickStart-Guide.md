@@ -2,7 +2,7 @@ First, download Relaxation. You can download the current state of the "master" b
 
 Inside of the archive is a folder called "Relaxation" containing a "Relaxation.cfc". Put that folder wherever you want. The example below uses "/com".
 
-Choose what the root path of your API will be. You might like "/rest" or "/api". Create a folder in your web root named whatever you choose (e.g. "{wwwroot}/rest"). You will need a .cfm in that folder to route requests to. I recommend "index.cfm". However, you can use whatever you like. It just has to be a real file in the folder that you want to prefix your REST paths with.
+Choose what the root path of your API will be. Some common choices are "/rest" or "/api". Create a folder in your web root named whatever you choose (e.g. "{wwwroot}/rest"). You will need a .cfm in that folder to route requests to. I recommend "index.cfm". However, you can use whatever you like. It just has to be a real file in the folder that you want to prefix your REST paths with.
 
 Create a file somewhere to hold your Relaxation config file. I recommend "RestConfig.json.cfm" in the folder that you created in the previous step. Put the following example code in it and save it.
 
