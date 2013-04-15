@@ -8,7 +8,7 @@ Create a file somewhere to hold your Relaxation config file. I would recommend "
 
 	{
 		"RequestPatterns": {
-			"/product": {
+			"/test": {
 				"GET": {
 					"Bean": "YOURBEANNAME"
 					,"Method": "TESTMETHOD"
@@ -17,7 +17,7 @@ Create a file somewhere to hold your Relaxation config file. I would recommend "
 		}
 	}
 
-To get started, pick a bean that has a method that can be called without any arguments that returns something. Enter your bean and method name in the config file and save it.
+To get started, pick one of your beans that has a method that can be called without any arguments that returns something. Enter your bean and method name in the config file and save it.
 
 Place the following code somewhere in your application initialization code. I would recommend onApplicationStart. However, you may put it wherever you like as long as it's initialized before you need it.
 
@@ -32,4 +32,4 @@ Place the following code somewhere. I would recommend in the onRequest method in
 	getpagecontext().getresponse().setcontenttype('application/json');
 	writeOutput( result.Output );
 
-With this all setup, you should be able to hit, "/{your rest folder}/index.cfm/test". So, if you put your rest files in your web root in a folder called "rest", then you should be able to hit "/rest/index.cfm/test".
+You should now be able to hit, "/{your rest folder}/index.cfm/test". So, if you put your rest files in your web root in a folder called "rest", then you should be able to hit "/rest/index.cfm/test". When you hit that URL, you should see JSON. I recommend installing a browser plugin like JSONView so that the json response is pretty and readable.
