@@ -1,6 +1,6 @@
 First, download Relaxation. You can download the current state of the "master" branch [here](https://github.com/cfchris/Relaxation/archive/master.zip). Or you can download specific versions [here](https://github.com/cfchris/Relaxation/tags). Unzip the archive.
 
-Inside of the archive is a folder called "Relaxation" containing a "Relaxation.cfc". Put that folder wherever you want (in "/com" is always nice).
+Inside of the archive is a folder called "Relaxation" containing a "Relaxation.cfc". Put that folder wherever you want (in "/com" is might be nice).
 
 Choose what the root path of your API will be. You might like "/rest" or "/api". Create a folder in your web root named whatever you choose (e.g. "{wwwroot}/rest"). You will need a .cfm in that folder to route requests to. I would recommend "index.cfm". However, you can use whatever you like. It just has to be a real file in the folder that you want to prefix your REST paths with.
 
