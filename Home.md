@@ -13,7 +13,7 @@ It is my suspicion that most people writing REST APIs are _already_ using some s
 With that in mind, here are the goals I had when writing Relaxation.
 * DO - Write a clean lightweight framework that handles the basics.
     * Gather all the various types of request parameters into an argument collection.
-    * Map the URL path to a method on a bean in your bean factory. Call your method with the arguments.
+    * Map the HTTP path+verb to a bean+method in a bean factory. Call bean.method() with the arguments.
 * DO - Give you **as much control as possible**.
 * DO - Allow you to configure your resource handlers in a simple config object (JSON or CF Struct).
 * DON'T - Require an Application.cfc that extends a "special" CFC.
