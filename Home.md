@@ -21,4 +21,4 @@ With that in mind, here are the goals I had when writing Relaxation.
 * DON'T - Require you to write unnecessary wrapper CFCs riddled with meta-data.
 * DON'T - Stress you out in any way.
 
-I feel like I succeeded. Time will tell.
+Try Relaxation and let me know if I succeeded.
