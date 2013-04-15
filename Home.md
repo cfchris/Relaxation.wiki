@@ -8,7 +8,7 @@ If you're curious _why_ I wrote another REST framework for ColdFusion, please re
 
 Every other ColdFusion REST framework (that I am aware of) require some things that I think are obnoxious. Some of these are: Your Application.cfc has to extend a special CFC (which means it can't extend your BaseApplication.cfc). You have to build special resource CFCs that require metadata and/or calling special functions.
 
-It is my suspicion that most people writing REST APIs are _already_ using some sort of "bean factory" (e.g. [ColdSpring](http://www.coldspringframework.org/), [DI/1](http://di1.riaforge.org/), [Wirebox](http://wirebox.riaforge.org/), etc.). 
+It is my suspicion that most people writing REST APIs will _already_ have some sort of "bean factory" (e.g. [ColdSpring](http://www.coldspringframework.org/), [DI/1](http://di1.riaforge.org/), [Wirebox](http://wirebox.riaforge.org/), etc.). 
 
 With that in mind, here are the goals I had when writing Relaxation.
 
