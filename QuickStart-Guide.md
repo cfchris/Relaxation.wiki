@@ -39,7 +39,7 @@ You should now be able to hit, "/{your rest folder}/index.cfm/test". So, if you 
 
 # Next Steps
 
-If you're going to use Relaxation to build you REST API, you might be interested in the following topics.
+If you are going to use Relaxation to build you REST API, you might be interested in the following topics.
 
 * [Config File Specification](https://github.com/cfchris/Relaxation/wiki/Config-File-Specs)
 * [What arguments will my methods get?](https://github.com/cfchris/Relaxation/wiki/Argument-Collection-Details)
