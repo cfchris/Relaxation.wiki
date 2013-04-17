@@ -37,7 +37,7 @@ Place the following code somewhere in your application initialization code. I re
 
 # Request Handling
 
-Place the following code somewhere. I recommend in the onRequest method in the Application.cfc in the base bath of your REST api (e.g. {wwwroot}/rest). However, you may put it wherever you like. (Note: If you don't put it in a function remove the "var " on line one.
+Place the following code somewhere. I recommend in the onRequest method in the Application.cfc in the base bath of your REST api (e.g. "{wwwroot}/rest/Application.cfc"). However, you may put it wherever you like. (Note: If you don't put it in a function remove the "var " on line one.
 
 	var result = application.Relaxation.handleRequest();
 	getpagecontext().getresponse().setcontenttype('application/json');
