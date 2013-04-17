@@ -1,3 +1,5 @@
+# Setup and Initialization
+
 First, download Relaxation. You can download the current state of the "master" branch [here](https://github.com/cfchris/Relaxation/archive/master.zip). Or you can download specific versions [here](https://github.com/cfchris/Relaxation/tags). Unzip the archive.
 
 Inside of the archive is a folder called "Relaxation" containing a "Relaxation.cfc". Put that folder wherever you want. The example below uses "/com".
@@ -28,6 +30,8 @@ Place the following code somewhere in your application initialization code. I re
 	var Relaxation = new com.Relaxation.Relaxation( "./RestConfig.json.cfm" );
 	Relaxation.setBeanFactory( application.BeanFactory );
 	application.Relaxation = Relaxation;
+
+# Request Handling
 
 Place the following code somewhere. I recommend in the onRequest method in the Application.cfc in the base bath of your REST api (e.g. {wwwroot}/rest). However, you may put it wherever you like. (Note: If you don't put it in a function remove the "var " on line one.
 
