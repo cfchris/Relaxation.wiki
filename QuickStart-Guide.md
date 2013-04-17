@@ -33,14 +33,13 @@ Place the following code somewhere in your application initialization code. I re
 	 **/
 	var Relaxation = new com.Relaxation.Relaxation( "./RestConfig.json.cfm" );
 	Relaxation.setBeanFactory( application.BeanFactory );
-	application.Relaxation = Relaxation;
+	application.REST = Relaxation;
 
 # Request Handling
 
 Place the following code somewhere. I recommend in the onRequest method in the Application.cfc in the base bath of your REST api (e.g. "{wwwroot}/rest/Application.cfc"). However, you may put it wherever you like. (Note: If you don't put it in a function remove the "var " on line one.
 
-	var result = application.Relaxation.handleRequest();
-	getpagecontext().getresponse().setcontenttype('application/json');
+	var result = application.REST .handleRequest();
 	writeOutput( result.Output );
 
 You should now be able to hit, "/{your rest folder}/index.cfm/test". So, if you put your rest files in a folder called "rest", then you should be able to hit "/rest/index.cfm/test". When you hit that URL, you should see JSON. I recommend installing a browser plugin like JSONView so that the json response is pretty and readable.
