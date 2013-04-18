@@ -19,8 +19,8 @@ Each URI handler is defined as follows:
         * **Bean** (e.g. "ProductService")
         * **Method** (e.g. "getProductByID")
         * **DefaultArguments** (Optional)
-            * Arg1 (e.g. "Deleted": false)
-            * Arg2 (e.g. "Available": true)
+            * Arg1 (e.g. "Active": 1)
+            * Arg2 (e.g. "Status": "Available")
             * ...
 
 ## URI Pattern
