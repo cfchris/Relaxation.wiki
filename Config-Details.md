@@ -27,14 +27,18 @@ Each URI handler is defined as follows:
 
 The key names in the "RequestPatterns" object are URI patterns (e.g. "/product/{ProductID}"). When building URI patterns, you may use tokens surrounded by {}s.
 
-For example: An HTTP client makes a GET request for "/rest/product/123" to your server. It is matched to the request pattern "/product/{ProductID}". Your method will receive a "ProductID" argument with the value "123".
+Token handling example:
+
+1. An HTTP client makes a GET request for "/rest/product/123".
+1. It is matched to the request pattern "/product/{ProductID}".
+1. An argument is set named "ProductID" with the value "123".
 
 ### Verb
 
 Each URI pattern contains an object that has keys for the HTTP verbs it will support (e.g. GET, POST). Each verb contains and object with 2 required keys ("Bean", and "Method") and 1 optional key ("DefaultArguments").
 
-**Bean** is the value that will be passed to `getBean(Bean)`.
-**Method** is the method that will be called on the "Bean". 
+**Bean** is the value that will be passed to `getBean(Bean)`.  
+**Method** is the method that will be called on the "Bean".  
 **DefaultArguments** will be used as defaults for the argument collection that will be provided when your method is called.
 
 # Example Config
