@@ -1,8 +1,12 @@
 The goal of Relaxation is to get the maximum use of your Services with minimal interference. To that end, it will combine all of the different sources of parameters into a nice "ArgumentCollection" to call your service methods with.
 
+In short, if I did my job right, the arguments your method receives will just *make sense*&trade;. If you're happy with that for now, you may choose not to read any further.
+
+# Argument Building Sequence
+
 The following is the sequence that Relaxation uses to build the argument collection.
 
-A variable is created with the following structure.  
+A variable is created with the following structure.
 
 	var args = {
 		"Payload": Payload,
@@ -22,8 +26,10 @@ The following scopes are appended in the following order with (overwrite false).
 	URL scope
 	Form scope
 	Default arguments
-	
-So, given the following request, ...
+
+# Example
+
+Given the following request, ...
 
 	HTTP POST to "/product/1?Testing=Foo"
 	Pattern match "/product/{ProductID}"
@@ -62,4 +68,6 @@ So, given the following request, ...
 		"User": "HoneyD"		/* From FORM */
 	}
 
-Of special note is that your method will get all of the different sources of values in an "ArgumentSources" argument. This is helpful for diagnostics. It can also be useful in the case where the same parameter name is specified in multiple scopes.
+# Special "Argument Sources" Argument
+
+Your method will get all of the different sources of values in an "ArgumentSources" argument. This is helpful for diagnostics. It can also be useful in the case where the same parameter name is specified in multiple scopes.
