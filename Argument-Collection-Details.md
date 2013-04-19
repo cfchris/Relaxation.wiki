@@ -1,6 +1,6 @@
 The goal of Relaxation is to get the maximum use of your services with minimal interference. To that end, it will combine all of the different sources of parameters into a nice "ArgumentCollection" to call your service methods with.
 
-In short, if I did my job right, the arguments your method receives will just *make sense*&trade;. If you're happy with that for now, you may choose not to read any further.
+In short, if I did my job right, the arguments your methods receive will just *make sense*&trade;. If you're happy with that for now, you may choose not to read any further.
 
 # Argument Building Sequence
 
