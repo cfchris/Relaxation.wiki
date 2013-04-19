@@ -6,7 +6,9 @@ In short, if I did my job right, the arguments your methods receive will just *m
 
 The following is the sequence that Relaxation uses to build the argument collection.
 
-A variable is created with the following structure.
+1) Parameters are collected from all the various places.
+
+2) A variable is created with the following structure.
 
 	var args = {
 		"Payload": Payload,
@@ -19,7 +21,7 @@ A variable is created with the following structure.
 		}
 	}
 
-The following scopes are appended in the following order with (overwrite false).
+3) The following scopes are appended in the following order with (overwrite false).
 
 	Path values
 	Body values (If it's a struct)
@@ -61,13 +63,13 @@ Given the following request, ...
 			"Payload": {}
 		},
 		/* All keys from all arg sources. Appended in specific order. */
-		"ProductID": 1, 		/* From Path */
+		"ProductID": 1, 				/* From Path */
 		"ProductName": "Hot Sauce!",	/* From FORM */
-		"Price": "$5.99",		/* From FORM */
-		"Testing": "Foo",		/* From URL */
-		"User": "HoneyD"		/* From FORM */
+		"Price": "$5.99",				/* From FORM */
+		"Testing": "Foo",				/* From URL */
+		"User": "HoneyD"				/* From FORM */
 	}
 
-# Special "Argument Sources" Argument
+# "Argument Sources" Argument
 
 Your method will get all of the different sources of values in an "ArgumentSources" argument. This is helpful for diagnostics. It can also be useful in the case where the same parameter name is specified in multiple scopes.
