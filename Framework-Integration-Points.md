@@ -4,7 +4,7 @@ When Relaxation is processing a request, there are points where you can inject s
 
 Relaxation can call a method you provide to check if a user is authorized to perform the action they have requested. To set this up, call the "AuthorizationMethod" setter when initializing the framework.
 
-	application.REST.setAuthorizationMethod( CheckAuth )
+	application.REST.setAuthorizationMethod( checkAuth )
 
 Relaxation will call the configured method with one positional argument that looks like the following.
 
@@ -19,3 +19,24 @@ Relaxation will call the configured method with one positional argument that loo
 This argument structure allows you to build your permissions around beans and methods _or_ paths and verbs. 
 
 Your authorization method must respond with a boolean to let Relaxation know if the user is authorized. If you return "false", then the user will get a response with status (403 Forbidden).
+
+## OnError Method
+
+Relaxation can call a method you provide when an exception occurs. To set this up, call the "OnErrorMethod" setter when initializing the framework.
+
+	application.REST.setOnErrorMethod( handleError )
+
+Relaxation will call the configured method with three positional arguments that looks like the following.
+
+	Arg 1 - (The native CF error.)
+	Arg 2 - (The matched "resource".)
+		{
+			"Bean":		"ProductService",
+			"Method":	"getProductByID,
+			"Path":		"/product/1/",
+			"Pattern":	"/product/{ProductID}/",
+			"Verb":		"GET"
+		}
+	Arg 3 - (The argument collection. See https://github.com/cfchris/Relaxation/wiki/Argument-Collection-Details.)
+
+Your method should return void. Relaxation will return status 500 with a JSON packet containing a little error info if you let the request terminate normally. If you are very particular about your error response, it's OK if your error handler aborts.
