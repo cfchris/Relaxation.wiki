@@ -18,7 +18,7 @@ Relaxation will call the configured method with one positional argument that loo
 
 This argument structure allows you to build your permissions around beans and methods _or_ paths and verbs. 
 
-Your authorization method must respond with a boolean to let Relaxation know if the user is authorized. If you return "false", then the user will get a response with status (403 Forbidden).
+Your authorization method must return a boolean. A value of "true" will let Relaxation know the user is authorized. If you return "false", then the user will get a response with status (403 Forbidden).
 
 ## OnError Method
 
@@ -39,4 +39,6 @@ Relaxation will call the configured method with three positional arguments that 
 		}
 	Arg 3 - (The argument collection. See https://github.com/cfchris/Relaxation/wiki/Argument-Collection-Details.)
 
-Your method should return void. Relaxation will return status 500 with a JSON packet containing a little error info if you let the request terminate normally. If you are very particular about your error response, it's OK if your error handler aborts.
+Your OnError method should return void. Relaxation will return status 500 with a JSON packet containing a little error info if you let the request terminate normally. 
+
+If you are very particular about your error response, it's OK if your error handler aborts.
