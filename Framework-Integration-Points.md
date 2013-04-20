@@ -39,6 +39,8 @@ Relaxation will call the configured method with three positional arguments that 
 		}
 	Arg 3 - (The argument collection. See https://github.com/cfchris/Relaxation/wiki/Argument-Collection-Details.)
 
-Your OnError method should return void. Relaxation will return status 500 with a JSON packet containing a little error info if you let the request terminate normally. 
+Relaxation will not capture the result of your OnError method. So, it's return type does not matter.
+
+If you let the request terminate normally, Relaxation will return status 500 with a JSON packet containing minimal error info. 
 
 If you are very particular about your error response, it's OK if your error handler aborts.
