@@ -2,7 +2,7 @@ When Relaxation is processing a request, there are points where you can inject s
 
 ## Authorization Method
 
-Relaxation can call a method you provide to check if a user is authorized to perform the action they have requested. To set this up, call the "AuthorizationMethod" setter when initializing the framework.
+Relaxation can call a method you provide to check if a client is authorized to perform the action they have requested. To set this up, call the "AuthorizationMethod" setter when initializing the framework.
 
 	application.REST.setAuthorizationMethod( checkAuth )
 
@@ -18,7 +18,7 @@ Relaxation will call the configured method with one positional argument that loo
 
 This argument structure allows you to build your permissions around beans and methods _or_ paths and verbs. 
 
-Your authorization method must return a boolean. A value of "true" will let Relaxation know the user is authorized. If you return "false", then the user will get a response with status (403 Forbidden).
+Your authorization method must return a boolean. A value of "true" will let Relaxation know the client is authorized. If your method return "false", then the client will get a response with status (403 Forbidden).
 
 ## OnError Method
 
