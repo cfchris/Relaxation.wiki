@@ -22,6 +22,7 @@ Each URI handler is defined as follows:
             * Arg1 (e.g. "Active": 1)
             * Arg2 (e.g. "Status": "Available")
             * ...
+        * **CacheHeaderSeconds** (Optional) (e.g. 60)
 
 ## URI Pattern
 
@@ -35,11 +36,12 @@ Token handling example:
 
 ### Verb
 
-Each URI pattern contains an object that has keys for the HTTP verbs it will support (e.g. GET, POST). Each verb contains and object with 2 required keys ("Bean", and "Method") and 1 optional key ("DefaultArguments").
+Each URI pattern contains an object that has keys for the HTTP verbs it will support (e.g. GET, POST). Each verb contains an object with 2 required keys ("Bean", and "Method") and 2 optional keys ("DefaultArguments" and "CacheHeaderSeconds").
 
 **Bean** is the value that will be passed to `getBean(Bean)`.  
 **Method** is the method that will be called on the "Bean".  
-**DefaultArguments** will be used as defaults for the argument collection that will be provided when your method is called.
+**DefaultArguments (Optional)** will be used as defaults for the argument collection that will be provided when your method is called. 
+**CacheHeaderSeconds (Optional)** is the number of seconds you would like to allow HTTP clients to cache a GET request. This should only be set for "GET".
 
 # Example Config
 
