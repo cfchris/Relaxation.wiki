@@ -56,7 +56,7 @@ The following is the default "WrapSimpleValues" config.
 		"objectProperty" = "result"
 	}
 	
-	/* This would render the following if one of your service methods returned a boolean of true. */
+	/* Would produce the following if your service returned a boolean true. */
 	{"result": true}
 
 ## "enabled"
