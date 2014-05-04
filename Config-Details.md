@@ -67,9 +67,9 @@ By default, "WrapSimpleValues" is enabled.
 
 The "objectProperty" key allows you to control what the property name in the returned object will be for simple values.
 
-## Application Of WrapSimpleValues
+## Cascading Nature Of WrapSimpleValues
 
-The framework will cascade the defaults into your config. Then, it will cascade the config defaults down onto each verb. You may set either or both properties at either level. For example, you may disable the setting at the top level, but, then turn it on for GET requests for one resource. Another example might be to configure your default objectProperty to be "result" but, then override it to "newID" for a POST to a collection.
+The framework will cascade the defaults into your config. Then, it will cascade the config defaults down onto each verb. You may set either or both properties at either level. For example, you may disable the setting at the top level, but, then turn it on for GET requests for one resource. Another example would be to configure your default objectProperty to be "result" but, then override it to "newID" for a POST to a collection.
 
 # Example Config
 
