@@ -31,7 +31,7 @@ Each URI handler is defined as follows:
 
 ## URI Pattern
 
-The key names in the "RequestPatterns" object are URI patterns (e.g. "/product/{ProductID}"). When building URI patterns, you may use tokens surrounded by {}s.
+The key names in the "RequestPatterns" object are URI patterns (e.g. "/product/{ProductID}"). When building URI patterns, you may use tokens surrounded by `{}`s.
 
 Token handling example:
 
