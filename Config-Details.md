@@ -20,11 +20,14 @@ Each URI handler is defined as follows:
     * **{Verb}** (e.g. GET)
         * **Bean** (e.g. "ProductService")
         * **Method** (e.g. "getProductByID")
-        * **DefaultArguments** (Optional)
+        * **CacheHeaderSeconds (Optional)** (e.g. 60)
+        * **DefaultArguments (Optional)**
             * Arg1 (e.g. "Active": 1)
             * Arg2 (e.g. "Status": "Available")
             * ...
-        * **CacheHeaderSeconds** (Optional) (e.g. 60)
+        * **WrapSimpleValues (Optional)**
+            * enabled (true|false)
+            * objectProperty (e.g. "result")
 
 ## URI Pattern
 
@@ -43,11 +46,12 @@ Each URI pattern contains an object that has keys for the HTTP verbs it will sup
 **Bean** is the value that will be passed to `getBean(Bean)`.  
 **Method** is the method that will be called on the "Bean".  
 **DefaultArguments (Optional)** will be used as defaults for the argument collection that will be provided when your method is called. 
-**CacheHeaderSeconds (Optional)** is the number of seconds you would like to allow HTTP clients to cache a GET request. This should only be set for "GET".
+**CacheHeaderSeconds (Optional)** is the number of seconds you would like to allow HTTP clients to cache a GET request. This should only be set for "GET".  
+**WrapSimpleValues (Optional)** will control the "wrap simple values" behavior of the framework. (See [WrapSimpleValues](#wrapsimplevalues).)
 
 # "WrapSimpleValues"
 
-"WrapSimpleValues" can be set at the top level of the config object. It can also be set at the "verb" level of the "RequestPatterns". This structure defines what the framework does when the result of calling a method on a service is a simple value. Simple values are not valid JSON. 
+Because simple values do not serialize to valid JSON, Relaxation provides a "WrapSimpleValues" config property. This structure defines what the framework does when the result of calling a method on a service is a simple value. "WrapSimpleValues" can be set at the top level of the config object. It can also be set at the "verb" level of the "RequestPatterns".
 
 The following is the default "WrapSimpleValues" config.
 
@@ -56,20 +60,13 @@ The following is the default "WrapSimpleValues" config.
 		,"objectProperty" = "result"
 	}
 	
-	/* Would produce the following if your service returned a boolean true. */
+	/* Which produces the following if your service returned a boolean true. */
 	{"result": true}
 
-## "enabled"
+**enabled** will toggle the wrapper struct on or off for simple values.  
+**objectProperty** will determine the property name in the returned object for simple values.  
 
-By default, "WrapSimpleValues" is enabled.
-
-## "objectProperty"
-
-The "objectProperty" key allows you to control what the property name in the returned object will be for simple values.
-
-## Cascading Nature Of WrapSimpleValues
-
-The framework will cascade the defaults into your config. Then, it will cascade the config defaults down onto each verb. You may set either or both properties at either level. For example, you may disable the setting at the top level, but, then turn it on for GET requests for one resource. Another example would be to configure your default objectProperty to be "result" but, then override it to "newID" for a POST to a collection.
+The framework will cascade the defaults into your config. Then, it will cascade the config defaults down onto each verb. You may set either or both properties at either level. For example, you may disable the setting at the top level, but, then turn it on for GET requests for specific resources. Another example would be to configure your default objectProperty to be "result" but, then override it to "newID" for a POST to a collection.
 
 # Example Config
 
