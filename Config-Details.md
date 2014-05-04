@@ -8,7 +8,7 @@ The Config argument is of type "any" and can be specified in the following ways.
 * Relative path to a JSON config file
 * Absolute path to a JSON config file
 
-**Note:** If you learn better by example, you may want to jump straight to the example config.
+**Note:** If you learn better by example, you may want to jump straight to the [example config](#example-config).
 
 # "RequestPatterns"
 
