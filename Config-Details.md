@@ -52,8 +52,8 @@ Each URI pattern contains an object that has keys for the HTTP verbs it will sup
 The following is the default "WrapSimpleValues" config.
 
 	"WrapSimpleValues" = {
-		"enabled" = true,
-		"objectProperty" = "result"
+		"enabled" = true
+		,"objectProperty" = "result"
 	}
 	
 	/* Would produce the following if your service returned a boolean true. */
@@ -76,8 +76,8 @@ The framework will cascade the defaults into your config. Then, it will cascade 
 	{
 		"WrapSimpleValues": {
 			"objectProperty": "response"
-		},
-		"RequestPatterns": {
+		}
+		,"RequestPatterns": {
 			"/product": {
 				"GET": {
 					"Bean": "ProductService"
