@@ -3,14 +3,16 @@ When you create an instance of Relaxation, the constructor takes an argument of 
 	var Relaxation = new com.Relaxation.Relaxation( "./RestConfig.json.cfm" );
 
 The Config argument is of type "any" and can be specified in the following ways.
+* ColdFusion Structure
+* String of JSON
 * Relative path to a JSON config file
 * Absolute path to a JSON config file
-* String of JSON
-* ColdFusion Structure
+
+**Note:** If you learn better by example, you may want to jump straight to the example config.
 
 # "RequestPatterns"
 
-Currently, the only key in the config object is "RequestPatterns". This is where you define the URI patterns your API will handle.
+"RequestPatterns" is at the top level of the config object. This is where you define the URI patterns your API will handle.
 
 Each URI handler is defined as follows:
 
@@ -43,9 +45,38 @@ Each URI pattern contains an object that has keys for the HTTP verbs it will sup
 **DefaultArguments (Optional)** will be used as defaults for the argument collection that will be provided when your method is called. 
 **CacheHeaderSeconds (Optional)** is the number of seconds you would like to allow HTTP clients to cache a GET request. This should only be set for "GET".
 
+# "WrapSimpleValues"
+
+"WrapSimpleValues" can be set at the top level of the config object. It can also be set at the "verb" level of the "RequestPatterns". This structure defines what the framework does when the result of calling a method on a service is a simple value. Simple values are not valid JSON. 
+
+The following is the default "WrapSimpleValues" config.
+
+	"WrapSimpleValues" = {
+		"enabled" = true,
+		"objectProperty" = "result"
+	}
+	
+	/* This would render the following if one of your service methods returned a boolean of true. */
+	{"result": true}
+
+## "enabled"
+
+By default, "WrapSimpleValues" is enabled.
+
+## "objectProperty"
+
+The "objectProperty" key allows you to control what the property name in the returned object will be for simple values.
+
+## Application Of WrapSimpleValues
+
+The framework will cascade the defaults into your config. Then, it will cascade the config defaults down onto each verb. You may set either or both properties at either level. For example, you may disable the setting at the top level, but, then turn it on for GET requests for one resource. Another example might be to configure your default objectProperty to be "result" but, then override it to "newID" for a POST to a collection.
+
 # Example Config
 
 	{
+		"WrapSimpleValues": {
+			"objectProperty": "response"
+		},
 		"RequestPatterns": {
 			"/product": {
 				"GET": {
@@ -55,6 +86,9 @@ Each URI pattern contains an object that has keys for the HTTP verbs it will sup
 				,"POST": {
 					"Bean": "ProductService"
 					,"Method": "addProduct"
+					,"WrapSimpleValues": {
+						"objectProperty": "newID"
+					}
 				}
 			}
 			,"/product/all-active": {
