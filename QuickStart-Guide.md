@@ -1,4 +1,4 @@
-First, download Relaxation. You can download the current state of the "master" branch [here](https://github.com/cfchris/Relaxation/archive/master.zip). Or you can download specific versions [here](https://github.com/cfchris/Relaxation/tags). Unzip the archive.
+First, download Relaxation. You can download version 1.0.0 [here](https://github.com/cfchris/Relaxation/archive/v1.0.0.zip). Or you can download specific versions [here](https://github.com/cfchris/Relaxation/tags). Unzip the archive.
 
 # Setup
 
