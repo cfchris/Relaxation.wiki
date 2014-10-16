@@ -50,5 +50,6 @@ If you plan to use Relaxation to build a REST API, you might be interested in th
 * [Configuration Details](https://github.com/cfchris/Relaxation/wiki/Config-Details)
 * [What arguments will my methods get?](https://github.com/cfchris/Relaxation/wiki/Argument-Collection-Details)
 * [Integration Points](https://github.com/cfchris/Relaxation/wiki/Framework-Integration-Points) (e.g. Error Handler, Auth Handler)
+* [How can I contribute?](https://github.com/cfchris/Relaxation/wiki/How-To-Contribute)
 * [SES URL Rewrite Config](https://github.com/cfchris/Relaxation/wiki/SES-URL-Rewrite-Config)
 * [IIS Custom Error Issue](https://github.com/cfchris/Relaxation/wiki/IIS-Custom-Error-Issue)
