@@ -1,7 +1,7 @@
 If you are on this page, you are awesome! Thank you for wanting to contribute. I just have a few small request for contributors. Please read them and their justification below.
 
 ## Code Style
-For maintainability it's important that code is consistent. So, when adding code to Relaxation, please look at the code around. Try to make your new code blend well with the style of the code around it.
+For maintainability it's important that code is consistent. So, when adding code to Relaxation, please look at the code around it. Try to make your new code blend well with the style of the existing code.
 
 ## Feature Branches
 When you fork Relaxation and start working on a feature, please branch from "develop". The branch "master" is reserved for stable releases. When you click "download" on GitHub, you get a zip of master. So, "master" is special and should not be ahead of the current point release. 
