@@ -13,5 +13,5 @@ Unit tests are important. I want people to trust that Relaxation is doing what i
 
 The Relaxation tests are written to be run with the current release of MXUnit. "/Relaxation" will need to resolve to the top level folder of the working copy. This can either be accomplished with a mapping or by putting the working copy directly in your webroot.
 
-## CF Engine Compatibility
-Primary development of Relaxation has been on ColdFusion 10. But, it has been tested under Railo and ColdFusion 9. The main thing that will help Relaxation stay backwards compatible with the last couple of CF releases is using "=" instead of ":" in struct notation. ColdFusion 10 was the first to allow ":" for the separator between structure keys and values. I'd like Relaxation to work in the most recent releases of the most popular CFML servers.
+## CFML Engine Compatibility
+Primary development of Relaxation has been on ColdFusion 10. But, it has been tested under Railo and ColdFusion 9. The main thing that will help Relaxation stay backwards compatible with the last couple of ColdFusion releases is using "=" instead of ":" in struct notation. ColdFusion 10 was the first to allow ":" for the separator between structure keys and values. I'd like Relaxation to work in the most recent releases of the most popular CFML servers.
