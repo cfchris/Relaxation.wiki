@@ -6,7 +6,7 @@ For maintainability it's important that code is consistent. So, when adding code
 ## Feature Branches
 When you fork Relaxation and start working on a feature, please branch from "develop". The branch "master" is reserved for stable releases. When you click "download" on GitHub, you get a zip of master. So, "master" is special and should not be ahead of the current point release. 
 
-So, why not just write and commit to "develop"? I'm glad you asked. "develop" is for _finished_ features to accumulate in between releases. It should be stable. We are almost always running the current "develop" code where I work. Working on feature branches allows you to work on multiple features at once and submit each as a distinct additions to the project. As a reviewer of pull requests, you don't want them to be a moving target. You don't want commits to keep rolling in with changes unrelated to the submitted summary.
+So, why not just write and commit to "develop"? I'm glad you asked. "develop" is for _finished_ features to accumulate in between releases. It should be stable. We are almost always running the current "develop" code where I work. Working on feature branches allows you to work on multiple features at once and submit each as distinct additions to the project. As a reviewer of pull requests, you don't want them to be a moving target. It can be frustrating when commits keep rolling in with changes unrelated to the submitted summary.
 
 ## Unit Tests
 Unit tests are important. I want people to trust that Relaxation is doing what it's expected to do. They should be confident that contributors, myself included, won't break it making updates.
