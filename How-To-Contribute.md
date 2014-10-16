@@ -1,4 +1,4 @@
-If you are on this page, you are awesome. Thank you for wanting to contribute. I just have a few small request for contributors. I will specify them and their justification below.
+If you are on this page, you are awesome! Thank you for wanting to contribute. I just have a few small request for contributors. Please read them and their justification below.
 
 ## Code Style
 For maintainability it's important that code is consistent. So, when adding code to Relaxation, please look at the code around. Try to make your new code blend well with the style of the code around it.
