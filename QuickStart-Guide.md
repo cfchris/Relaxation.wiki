@@ -1,4 +1,4 @@
-First, download Relaxation. You can download version 1.5.0 [here](https://github.com/cfchris/Relaxation/archive/v1.5.0.zip). Or you can download specific versions [here](https://github.com/cfchris/Relaxation/tags). Unzip the archive.
+First, download Relaxation. You can download version 1.5.0 [here](https://github.com/cfchris/Relaxation/archive/v1.5.0.zip). Or you can download specific versions [here](https://github.com/cfchris/Relaxation/releases). Unzip the archive.
 
 # Setup
 
