@@ -2,10 +2,10 @@ There will be times where you want your API to return non-default HTTP status co
 
 e.g.
 ```
-Throw (
-	type = "acme.NotAllowed",
-	message = "Current user is not allowed to delete widgets",
-	errorCode = "NotAuthorized"
+Throw (,
+	errorCode = "NotAuthorized",
+	message = "Current user is not allowed to delete widgets"
+	type = "acme.NotAllowed"
 );
 
 // returns '403 Forbidden'
