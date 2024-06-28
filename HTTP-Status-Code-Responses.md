@@ -20,5 +20,6 @@ Below are the ErrorCode(s) and the HTTP status codes they will return.
 | ResourceNotFound | 404 | Not Found |
 | VerbNotFound | 405 | Method Not Allowed |
 | ConflictError | 409 | Conflict |
+| TooManyRequests | 429 | Too Many Requests |
 | ServerError | 500 | Internal Server Error |
 
